@@ -1,0 +1,17 @@
+{
+  "name": "쇼츠 레이더",
+  "short_name": "쇼츠레이더",
+  "description": "이슈·정보 쇼츠 채널들의 최신 쇼츠와 오늘의 추천을 한눈에",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1115",
+  "theme_color": "#0f1115",
+  "lang": "ko",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
