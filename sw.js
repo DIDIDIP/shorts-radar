@@ -1,5 +1,5 @@
 // 쇼츠 레이더 서비스 워커: 화면 파일은 저장해 두고(오프라인에서도 열림), 데이터는 항상 최신을 먼저 받아옴
-const CACHE = "radar-v1";
+const CACHE = "radar-v2";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener("activate", e => {

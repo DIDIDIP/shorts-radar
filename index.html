@@ -98,7 +98,14 @@
     .dwb{padding:10px}
     .list .grid{grid-template-columns:repeat(3,1fr);gap:8px}
   }
-  #install{display:none}
+  #install{background:var(--accent);color:#111;border-color:var(--accent);font-weight:700}
+  #guide{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center}
+  #guide.hidden{display:none}
+  .gbox{background:var(--panel);border:1px solid var(--line);border-radius:18px 18px 0 0;width:min(520px,100%);padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
+  .gbox h3{margin:0 0 10px;font-size:17px}
+  .gbox ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;line-height:1.5}
+  .gbox .note{color:var(--sub);font-size:12px;margin-top:12px;line-height:1.5}
+  .gbox .act{width:100%;margin-top:14px;padding:11px}
   .rank{display:flex;flex-direction:column;gap:12px;max-width:1240px}
   .ritem{display:flex;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
   .ritem .no{font-size:30px;font-weight:800;width:44px;text-align:center;color:var(--accent)}
@@ -197,6 +204,8 @@
     </table>
   </section>
 </main>
+<div id="guide" class="hidden"><div class="gbox"><h3>📲 홈 화면에 앱으로 설치하기</h3><div id="gbody"></div>
+  <button class="act" id="gclose">확인</button></div></div>
 <div id="drawer" class="hidden">
   <div class="dw">
     <div class="dwh">
@@ -442,8 +451,38 @@ $("#dwq").addEventListener("input", renderChannel); $("#dwsort").addEventListene
 // ───────── 앱(PWA) ─────────
 if ("serviceWorker" in navigator && !LOCAL) navigator.serviceWorker.register("sw.js");
 let deferredPrompt = null;
-window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; $("#install").style.display = "inline-block"; });
-$("#install").onclick = async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $("#install").style.display = "none"; };
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; });
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+if (standalone) $("#install").style.display = "none";          // 이미 앱으로 열었으면 숨김
+function installGuide(){
+  const ua = navigator.userAgent, url = location.href.split("?")[0];
+  let html;
+  if (/KAKAOTALK|Instagram|FBAN|FBAV|Line\/|NAVER|DaumApps/i.test(ua)) {
+    html = `<ol><li>지금은 앱 안의 미리보기 브라우저라 설치가 안 돼요.</li>
+      <li>오른쪽 위(또는 아래) <b>⋮ / 공유</b> 메뉴에서 <b>다른 브라우저로 열기</b>를 눌러요.</li>
+      <li>크롬(안드로이드)이나 사파리(아이폰)에서 열리면 다시 <b>📲 앱 설치</b>를 눌러요.</li></ol>
+      <div class="note">주소: ${url}</div>`;
+  } else if (/iPhone|iPad|iPod/i.test(ua)) {
+    html = /CriOS|FxiOS|EdgiOS/i.test(ua)
+      ? `<ol><li>아이폰은 <b>사파리</b>에서 설치하는 게 가장 확실해요. 사파리로 이 주소를 열어요.</li><li>아래쪽 <b>공유 버튼(□↑)</b>을 눌러요.</li><li>목록을 내려 <b>홈 화면에 추가</b> → <b>추가</b>.</li></ol><div class="note">주소: ${url}</div>`
+      : `<ol><li>화면 아래(또는 주소창 옆) <b>공유 버튼(□↑)</b>을 눌러요.</li><li>목록을 아래로 내려 <b>홈 화면에 추가</b>를 눌러요.</li><li>오른쪽 위 <b>추가</b>를 누르면 홈 화면에 아이콘이 생겨요.</li></ol>`;
+  } else if (/SamsungBrowser/i.test(ua)) {
+    html = `<ol><li>아래쪽 <b>메뉴(≡)</b>를 눌러요.</li><li><b>현재 페이지 추가</b> → <b>홈 화면</b>을 눌러요.</li><li><b>추가</b>를 누르면 홈 화면에 아이콘이 생겨요.</li></ol>`;
+  } else if (/Android/i.test(ua)) {
+    html = `<ol><li>크롬 오른쪽 위 <b>⋮ 메뉴</b>를 눌러요.</li><li><b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 눌러요.</li><li><b>설치</b>를 누르면 홈 화면에 아이콘이 생겨요.</li></ol>`;
+  } else {
+    html = `<ol><li>크롬·엣지 주소창 오른쪽의 <b>설치 아이콘(⊕ 또는 🖥↓)</b>을 누르거나</li><li><b>⋮ 메뉴 → 전송, 저장, 공유 → 페이지를 앱으로 설치</b>를 눌러요.</li></ol>
+      <div class="note">폰에서 쓰려면 폰 브라우저로 ${url} 을 열고 같은 버튼을 누르세요.</div>`;
+  }
+  $("#gbody").innerHTML = html; $("#guide").classList.remove("hidden");
+}
+$("#install").onclick = async () => {
+  if (deferredPrompt) { deferredPrompt.prompt(); const c = await deferredPrompt.userChoice; deferredPrompt = null; if (c.outcome === "accepted") $("#install").style.display = "none"; return; }
+  installGuide();
+};
+$("#gclose").onclick = () => $("#guide").classList.add("hidden");
+$("#guide").addEventListener("click", e => { if (e.target.id === "guide") $("#guide").classList.add("hidden"); });
+window.addEventListener("appinstalled", () => { $("#install").style.display = "none"; });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && DATA && Date.now() - new Date(DATA.fetched) > 30*60*1000) load(false); });
 load(false);
 setInterval(()=>load(false), 15*60*1000);
