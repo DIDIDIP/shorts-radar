@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쇼츠 레이더</title>
+<style>
+  @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
+  :root{--bg:#0f1115;--panel:#171a21;--line:#262b36;--text:#e8eaf0;--sub:#8b93a7;--accent:#ffd400;--hot:#ff4d4f;--ok:#3ecf8e}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Pretendard,"Malgun Gothic",sans-serif;font-size:14px}
+  header{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 22px}
+  .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  h1{margin:0;font-size:20px;letter-spacing:-.5px}
+  h1 b{color:var(--accent)}
+  .meta{color:var(--sub);font-size:12px}
+  .tabs{display:flex;gap:4px;margin-left:auto}
+  .tab{background:none;border:1px solid var(--line);color:var(--sub);padding:7px 14px;border-radius:8px;cursor:pointer;font:inherit}
+  .tab.on{background:var(--accent);color:#111;border-color:var(--accent);font-weight:700}
+  button.act{background:#252a35;border:1px solid var(--line);color:var(--text);padding:7px 12px;border-radius:8px;cursor:pointer;font:inherit}
+  button.act:hover{border-color:var(--accent)}
+  .ctl{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  input,select{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:8px 10px;border-radius:8px;font:inherit}
+  input#q{width:260px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:var(--panel);color:var(--sub);padding:5px 11px;border-radius:99px;cursor:pointer;font-size:13px}
+  .chip.on{color:#111;background:var(--text);border-color:var(--text);font-weight:600}
+  main{padding:18px 22px 60px}
+  .stat{color:var(--sub);margin-bottom:12px;font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:transform .12s,border-color .12s}
+  .card:hover{transform:translateY(-2px);border-color:#3a4150}
+  .thumb{position:relative;aspect-ratio:9/14;background:#000 center/cover no-repeat;display:block}
+  .badges{position:absolute;top:8px;left:8px;display:flex;gap:4px;flex-wrap:wrap}
+  .bd{font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.72)}
+  .bd.hot{background:var(--hot);color:#fff}
+  .bd.new{background:var(--ok);color:#06210f}
+  .age{position:absolute;right:8px;bottom:8px;font-size:11px;background:rgba(0,0,0,.75);padding:3px 6px;border-radius:5px}
+  .info{padding:10px 11px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .title{font-weight:600;line-height:1.35;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .ch{color:var(--sub);font-size:12px;cursor:pointer}
+  .ch:hover{color:var(--accent)}
+  .nums{display:flex;gap:10px;font-size:12px;color:var(--sub);margin-top:auto;flex-wrap:wrap}
+  .nums b{color:var(--text)}
+  .copy{margin-top:4px;font-size:12px;padding:5px;border-radius:6px;background:#232834;border:1px solid var(--line);color:var(--sub);cursor:pointer}
+  .copy:hover{color:var(--accent);border-color:var(--accent)}
+  .kw{display:flex;flex-wrap:wrap;gap:8px}
+  .kw span{background:var(--panel);border:1px solid var(--line);padding:7px 12px;border-radius:99px;cursor:pointer}
+  .kw span:hover{border-color:var(--accent)}
+  .kw small{color:var(--sub);margin-left:4px}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+  th{color:var(--sub);font-weight:500;font-size:12px}
+  td a{color:var(--text)}
+  .del{background:none;border:1px solid #4a2b2e;color:#ff8f91;border-radius:6px;padding:4px 9px;cursor:pointer}
+  .add{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .add input{width:360px}
+  .msg{color:var(--accent);font-size:13px;margin-left:6px}
+  .loading{color:var(--sub);padding:60px;text-align:center}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>📡 쇼츠 <b>레이더</b></h1>
+    <span class="meta" id="meta">불러오는 중…</span>
+    <button class="act" id="refresh">🔄 새로고침</button>
+    <div class="tabs">
+      <button class="tab on" data-tab="videos">영상</button>
+      <button class="tab" data-tab="keywords">키워드</button>
+      <button class="tab" data-tab="channels">채널 관리</button>
+    </div>
+  </div>
+  <div class="ctl" id="ctl">
+    <input id="q" placeholder="제목 검색 (예: 다이소, 품절, 연봉)">
+    <select id="period">
+      <option value="24">최근 24시간</option>
+      <option value="72" selected>최근 3일</option>
+      <option value="168">최근 7일</option>
+      <option value="0">전체</option>
+    </select>
+    <select id="sort">
+      <option value="ratio">🔥 평소 대비 떡상순</option>
+      <option value="vph">⚡ 시간당 조회수순</option>
+      <option value="views">👀 조회수순</option>
+      <option value="new">🕒 최신순</option>
+    </select>
+    <select id="chsel"><option value="">모든 채널</option></select>
+    <div class="chips" id="groups"></div>
+  </div>
+</header>
+<main>
+  <section id="videos">
+    <div class="stat" id="stat"></div>
+    <div class="grid" id="grid"><div class="loading">채널 30개의 최신 쇼츠를 모으는 중… (10초 정도)</div></div>
+  </section>
+  <section id="keywords" class="hidden">
+    <div class="stat">선택한 기간에 올라온 쇼츠 제목에서 많이 나온 단어예요. 누르면 그 단어로 영상을 찾아요. 여러 채널이 같이 다루면 요즘 뜨는 주제예요.</div>
+    <div class="kw" id="kw"></div>
+  </section>
+  <section id="channels" class="hidden">
+    <div class="add">
+      <input id="newch" placeholder="@핸들, 채널 주소, 또는 쇼츠 영상 주소">
+      <select id="newgrp"></select>
+      <button class="act" id="addbtn">＋ 채널 추가</button>
+      <span class="msg" id="addmsg"></span>
+    </div>
+    <table>
+      <thead><tr><th>채널</th><th>분류</th><th>최근 쇼츠</th><th>평소 조회수(중앙값)</th><th>최근 3일 업로드</th><th></th></tr></thead>
+      <tbody id="chtable"></tbody>
+    </table>
+  </section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+let DATA = null, group = "";
+const LOCAL = ["localhost","127.0.0.1"].includes(location.hostname);
+const GROUPS = ["이슈","생활정보","상식","경제","뉴스요약","해외","기타"];
+
+const fmt = n => n >= 1e8 ? (n/1e8).toFixed(1)+"억" : n >= 1e4 ? (n/1e4).toFixed(n>=1e5?0:1)+"만" : n >= 1e3 ? (n/1e3).toFixed(1)+"천" : String(n);
+const ago = h => h < 1 ? Math.round(h*60)+"분 전" : h < 24 ? Math.round(h)+"시간 전" : Math.round(h/24)+"일 전";
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+async function load(force){
+  $("#meta").textContent = "불러오는 중…";
+  const r = LOCAL ? await fetch("/api/feed" + (force ? "?refresh=1" : "")) : await fetch("data.json?t=" + Date.now());
+  DATA = await r.json();
+  const t = new Date(DATA.fetched);
+  // 웹 배포판은 매시간 자동 수집된 data.json 을 읽음 → 지금 기준으로 경과 시간 다시 계산
+  const gap = (Date.now() - t) / 3600000;
+  if (!LOCAL) DATA.videos.forEach(v => { v.hours = +(v.hours + gap).toFixed(1); });
+  $("#meta").textContent = `채널 ${DATA.channels.length}개 · 쇼츠 ${DATA.videos.length}개 · ${t.toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})} 수집` + (LOCAL ? "" : " (매시간 자동 갱신)");
+  const sel = $("#chsel"), cur = sel.value;
+  sel.innerHTML = '<option value="">모든 채널</option>' + [...DATA.channels].sort((a,b)=>a.name.localeCompare(b.name,"ko")).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
+  sel.value = cur;
+  const gs = [...new Set(DATA.channels.map(c=>c.group))];
+  $("#groups").innerHTML = ["", ...gs].map(g=>`<span class="chip ${g===group?"on":""}" data-g="${g}">${g||"전체"}</span>`).join("");
+  render();
+}
+
+function filtered(){
+  const q = $("#q").value.trim().toLowerCase(), p = +$("#period").value, ch = $("#chsel").value;
+  return DATA.videos.filter(v =>
+    (!p || v.hours <= p) && (!ch || v.cid === ch) && (!group || v.group === group) &&
+    (!q || q.split(/\s+/).every(w => (v.title + " " + v.desc).toLowerCase().includes(w))));
+}
+
+function render(){
+  if(!DATA) return;
+  const vs = filtered(), s = $("#sort").value;
+  const key = {ratio:v=>v.ratio, vph:v=>v.vph, views:v=>v.views, new:v=>-v.hours}[s];
+  vs.sort((a,b)=>key(b)-key(a));
+  $("#stat").textContent = `${vs.length}개 쇼츠` + (s==="ratio" ? " · 떡상 배수 = 이 영상 조회수 ÷ 그 채널 최근 쇼츠 15개의 중앙값" : "");
+  $("#grid").innerHTML = vs.map(v => {
+    const b = [];
+    if (v.hours < 24) b.push('<span class="bd new">NEW</span>');
+    if (v.ratio >= 2) b.push(`<span class="bd hot">🔥 평소 ${v.ratio.toFixed(1)}배</span>`);
+    const recent = v.recent_vph != null ? ` · 최근 <b>${fmt(Math.max(0,v.recent_vph))}</b>/시` : "";
+    return `<div class="card">
+      <a class="thumb" href="https://www.youtube.com/shorts/${v.vid}" target="_blank" rel="noopener" style="background-image:url(https://i.ytimg.com/vi/${v.vid}/hqdefault.jpg)">
+        <div class="badges">${b.join("")}</div><span class="age">${ago(v.hours)}</span></a>
+      <div class="info">
+        <div class="title" title="${esc(v.title)}">${esc(v.title)}</div>
+        <div class="ch" data-cid="${v.cid}">${esc(v.channel)} · ${esc(v.group)}</div>
+        <div class="nums"><span>👀 <b>${fmt(v.views)}</b></span><span>⚡ <b>${fmt(v.vph)}</b>/시</span><span>👍 ${fmt(v.likes)}</span></div>
+        <div class="nums" style="margin-top:0">${recent ? recent.slice(3) : ""}</div>
+        <button class="copy" data-copy="${esc(v.title)}\nhttps://www.youtube.com/shorts/${v.vid}">📋 제목+주소 복사</button>
+      </div></div>`;
+  }).join("") || '<div class="loading">조건에 맞는 쇼츠가 없어요.</div>';
+  renderKeywords(); renderChannels();
+}
+
+const STOP = new Set("shorts 쇼츠 숏츠 shortsvideo 이유 진짜 결국 지금 요즘 현재 근황 이거 이건 그냥 정말 너무 이제 모든 이렇게 하는 있는 없는 되는 한국 한국인 사람 사람들 영상 ㄷㄷ ㅋㅋ ㅋㅋㅋ 1분 뉴스 정리 오늘 오늘의 핵심 12월 이번 가장 바로 the a of to in is for".split(" "));
+function renderKeywords(){
+  const cnt = {}, chs = {};
+  for (const v of filtered()){
+    const words = new Set(v.title.replace(/#\S+/g," ").replace(/[^\w가-힣]+/g," ").split(/\s+/)
+      .map(w=>w.replace(/(은|는|이|가|을|를|에|의|도|로|으로|에서|까지|부터|만|과|와|이랑|랑)$/,"")).filter(w=>w.length>=2 && !STOP.has(w.toLowerCase()) && !/^\d+$/.test(w)));
+    for (const w of words){ cnt[w]=(cnt[w]||0)+1; (chs[w]=chs[w]||new Set()).add(v.cid); }
+  }
+  const top = Object.entries(cnt).filter(([w,n])=>n>=2).sort((a,b)=>chs[b[0]].size-chs[a[0]].size||b[1]-a[1]).slice(0,80);
+  $("#kw").innerHTML = top.map(([w,n])=>`<span data-w="${esc(w)}">${esc(w)}<small>${n}개 · ${chs[w].size}채널</small></span>`).join("") || '<div class="loading">키워드가 없어요.</div>';
+}
+
+function renderChannels(){
+  const up = {};
+  for (const v of DATA.videos) if (v.hours <= 72) up[v.cid] = (up[v.cid]||0)+1;
+  $("#chtable").innerHTML = [...DATA.channels].sort((a,b)=>b.median-a.median).map(c=>`<tr>
+    <td><a href="https://www.youtube.com/channel/${c.id}/shorts" target="_blank" rel="noopener">${esc(c.name)}</a>${c.error?' <span style="color:#ff8f91">(불러오기 실패)</span>':""}</td>
+    <td>${esc(c.group)}</td><td>${c.count}개</td><td>${fmt(c.median)}</td><td>${up[c.id]||0}개</td>
+    <td>${LOCAL ? `<button class="del" data-del="${c.id}" data-name="${esc(c.name)}">삭제</button>` : ""}</td></tr>`).join("");
+}
+
+$("#newgrp").innerHTML = GROUPS.map(g=>`<option>${g}</option>`).join("");
+["q","period","sort","chsel"].forEach(id => $("#"+id).addEventListener("input", render));
+$("#refresh").onclick = () => load(true);
+if (!LOCAL){
+  document.querySelector(".add").innerHTML = '<span class="meta">웹 버전에서는 채널 목록을 볼 수만 있어요. 채널 추가·삭제는 GitHub 저장소의 <b>channels.json</b>을 고치면 다음 갱신 때 반영돼요.</span>';
+}
+document.addEventListener("click", async e => {
+  const t = e.target.closest("[data-g],[data-cid],[data-copy],[data-w],[data-del],.tab");
+  if (!t) return;
+  if (t.classList.contains("tab")){
+    document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on", x===t));
+    ["videos","keywords","channels"].forEach(id=>$("#"+id).classList.toggle("hidden", id!==t.dataset.tab));
+    $("#ctl").classList.toggle("hidden", t.dataset.tab==="channels");
+  } else if (t.dataset.g !== undefined){ group = t.dataset.g; document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on", c===t)); render(); }
+  else if (t.dataset.cid){ $("#chsel").value = t.dataset.cid; render(); }
+  else if (t.dataset.copy){ await navigator.clipboard.writeText(t.dataset.copy); const o=t.textContent; t.textContent="✅ 복사됨"; setTimeout(()=>t.textContent=o,1200); }
+  else if (t.dataset.w){ $("#q").value = t.dataset.w; document.querySelector('.tab[data-tab="videos"]').click(); render(); }
+  else if (t.dataset.del){
+    t.textContent = "정말?"; if (!t.dataset.armed){ t.dataset.armed = 1; return; }
+    await fetch("/api/channels/"+t.dataset.del, {method:"DELETE"}); load(false);
+  }
+});
+$("#addbtn").onclick = async () => {
+  const input = $("#newch").value.trim(); if (!input) return;
+  $("#addmsg").textContent = "찾는 중…";
+  const r = await fetch("/api/channels", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({input, group: $("#newgrp").value})});
+  const j = await r.json();
+  $("#addmsg").textContent = j.ok ? `✅ ${j.name} 추가됨` : j.error;
+  if (j.ok){ $("#newch").value = ""; load(true); }
+};
+load(false);
+setInterval(()=>load(false), 15*60*1000);
+</script>
+</body>
+</html>
