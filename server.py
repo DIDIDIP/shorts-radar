@@ -142,6 +142,9 @@ class H(BaseHTTPRequestHandler):
         p = urllib.parse.urlparse(self.path)
         if p.path in ("/", "/index.html"):
             return self.send(200, (HERE / "index.html").read_bytes(), "text/html; charset=utf-8")
+        if p.path.startswith("/archive/") and p.path.endswith(".json"):
+            f = HERE / "archive" / Path(p.path).name
+            return self.send(200, f.read_bytes()) if f.exists() else self.send(404, {"error": "no archive"})
         if p.path == "/api/feed":
             force = "refresh" in urllib.parse.parse_qs(p.query)
             return self.send(200, collect(force))

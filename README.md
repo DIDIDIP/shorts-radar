@@ -5,6 +5,8 @@
 - 웹: GitHub Pages (매시간 GitHub Actions가 유튜브 공식 RSS를 읽어 `data.json` 갱신)
 - 로컬: `python server.py` → http://localhost:8765 (채널 추가·삭제 가능)
 - 채널 목록: `channels.json` (고치면 자동으로 다시 수집)
+- 채널 몰아보기: 채널 이름(📺)을 누르면 그 채널 쇼츠 전체(최대 400개)를 보고, 왼쪽 플레이어에서 이어서 재생
+  - 전체 목록은 `archive.py`가 매일 새벽 5시 30분(한국 시간)에 `archive/`로 갱신
 
 정렬 기준
 - 🔥 평소 대비 떡상: 영상 조회수 ÷ 그 채널 최근 쇼츠 15개 조회수의 중앙값

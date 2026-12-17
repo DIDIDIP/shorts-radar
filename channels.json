@@ -148,5 +148,490 @@
   "id": "UCiFVWb1D5nJ6Cv8Jc0krAjw",
   "name": "K-팩트체커",
   "group": "뉴스요약"
+ },
+ {
+  "id": "UCyRoynZRY026vew0Ix41bhw",
+  "name": "리뷰띠",
+  "group": "이슈"
+ },
+ {
+  "id": "UC-iJgiHZ0joj2cQWpszkqPw",
+  "name": "배정길의 비밀레시피",
+  "group": "이슈"
+ },
+ {
+  "id": "UCN-26qvtZdUHc5dEzUVTUfg",
+  "name": "코리아찐반응",
+  "group": "이슈"
+ },
+ {
+  "id": "UC3dAVM8r46leWY-xulp0jUw",
+  "name": "여기이슈?",
+  "group": "이슈"
+ },
+ {
+  "id": "UCdlw_S0Rf_1XitQtumhPVFQ",
+  "name": "논리대마왕",
+  "group": "이슈"
+ },
+ {
+  "id": "UC9Mtqqw9-UGWxB5mh6Ar_2A",
+  "name": "악인전 - 인물소개",
+  "group": "이슈"
+ },
+ {
+  "id": "UCZdZD_q4xh-8gKgWX949Yvg",
+  "name": "냠냠",
+  "group": "이슈"
+ },
+ {
+  "id": "UCKgPZNR23IuIdSqQoBOFh4Q",
+  "name": "안대장TV",
+  "group": "이슈"
+ },
+ {
+  "id": "UCQ208ny4iVFEoHOTvNKnx3g",
+  "name": "프롬서희",
+  "group": "이슈"
+ },
+ {
+  "id": "UCebmz3cxQKJQ66C6YKMy3zA",
+  "name": "카페인중독",
+  "group": "이슈"
+ },
+ {
+  "id": "UCFrLTjPprBx5gKZyxOP7LPg",
+  "name": "ChoiRakuLife",
+  "group": "생활정보"
+ },
+ {
+  "id": "UCx8uFUihkZnQRU6lVJXs7Dg",
+  "name": "살림로그_살림을 기록하다.",
+  "group": "생활정보"
+ },
+ {
+  "id": "UC-YGLaJ4KBfSIzzT77t8d3A",
+  "name": "알뜰한 살림집",
+  "group": "생활정보"
+ },
+ {
+  "id": "UCMrD2DZ_JkbtlF9EaVQ-ItQ",
+  "name": "폰공략",
+  "group": "생활정보"
+ },
+ {
+  "id": "UCz3OnW4YamJp6xxrl9cS_Fg",
+  "name": "리코it",
+  "group": "생활정보"
+ },
+ {
+  "id": "UC7qV-Pb1DL0NsU5qeZMxpNw",
+  "name": "저음TV",
+  "group": "생활정보"
+ },
+ {
+  "id": "UCzcDD6vRfq25Cdo4w6nw7vw",
+  "name": "코코네",
+  "group": "생활정보"
+ },
+ {
+  "id": "UC4ssvEl2lPhCkvc60EGUMTQ",
+  "name": "돈버는형님들",
+  "group": "생활정보"
+ },
+ {
+  "id": "UCLB0HWpfp2fNjmSGXWaWaWw",
+  "name": "중년 양교수",
+  "group": "생활정보"
+ },
+ {
+  "id": "UCj3LfARKs2hmDuIHhPYIO2A",
+  "name": "꼼수살림",
+  "group": "생활정보"
+ },
+ {
+  "id": "UCjXPWDQKPdMLd6r9ouFobCA",
+  "name": "살림역",
+  "group": "생활정보"
+ },
+ {
+  "id": "UCzkxIBjPXRwmCOxM5pGBmsQ",
+  "name": "리꼬 Rico",
+  "group": "생활정보"
+ },
+ {
+  "id": "UC3BcdBm6X05dEU1P-E7-ZZQ",
+  "name": "임척척_일상을 더 편하게",
+  "group": "생활정보"
+ },
+ {
+  "id": "UCU3Sj3qF4E2dseN--gWXw3g",
+  "name": "소비일상",
+  "group": "생활정보"
+ },
+ {
+  "id": "UCZQCjhQTGg9kgWCaOA0UIjg",
+  "name": "집구석구석꿀팁, 집꿀",
+  "group": "생활정보"
+ },
+ {
+  "id": "UCAEqgVJCBUUpZJ4Ac4E4sCw",
+  "name": "웨일",
+  "group": "생활정보"
+ },
+ {
+  "id": "UChz7dY8O1jTD8bXGJ8JgXEA",
+  "name": "다이소",
+  "group": "생활정보"
+ },
+ {
+  "id": "UC2LVdrgYmqaxM4mGf--JMKQ",
+  "name": "이거사",
+  "group": "생활정보"
+ },
+ {
+  "id": "UCfH6s4v-giFKJx9qNmtz7bA",
+  "name": "그분이 알고싶다",
+  "group": "상식"
+ },
+ {
+  "id": "UCVOMQn7ZzL-_XWkrUk1wEuA",
+  "name": "게임오버 GameOver",
+  "group": "상식"
+ },
+ {
+  "id": "UCiFYUP4_TI70yCkkVJAlxoA",
+  "name": "EBS 컬렉션 - 사이언스",
+  "group": "상식"
+ },
+ {
+  "id": "UCl7MKZHz017uFK_gFrgD0sw",
+  "name": "코코보라",
+  "group": "상식"
+ },
+ {
+  "id": "UCQwwHGdId2IxoMR4PvSGuTA",
+  "name": "경기도 지식 GSEEK",
+  "group": "상식"
+ },
+ {
+  "id": "UCpQkJ6mLU4FvWndi_OAA2ww",
+  "name": "과학촙촙",
+  "group": "상식"
+ },
+ {
+  "id": "UC5Znk83wpDdporFLdDWHARQ",
+  "name": "당신이 몰랐던 이야기",
+  "group": "상식"
+ },
+ {
+  "id": "UC-YPOH30cLYTwuNldvDBWew",
+  "name": "세계경제 가이드북",
+  "group": "상식"
+ },
+ {
+  "id": "UC6L5MYIB07CneT88CLAHm9w",
+  "name": "가가기고",
+  "group": "상식"
+ },
+ {
+  "id": "UCmDb8TYopMSt-39-p77edkQ",
+  "name": "페코의 취미",
+  "group": "상식"
+ },
+ {
+  "id": "UCtQYhzJWFai1y30UIA3uwYQ",
+  "name": "방송대 지식+",
+  "group": "상식"
+ },
+ {
+  "id": "UC6MMxg8pwmcrcwgReaFsHbw",
+  "name": "노른자 퀴즈",
+  "group": "상식"
+ },
+ {
+  "id": "UCjBHMHWVsC6LFVGGBa2e2UQ",
+  "name": "충주씨",
+  "group": "상식"
+ },
+ {
+  "id": "UCnrPF6de3KuHZy3c2ZkqcMA",
+  "name": "재정경제부",
+  "group": "경제"
+ },
+ {
+  "id": "UCya9eOzkhShNvJ9MIf6zLvQ",
+  "name": "저스트두잇",
+  "group": "경제"
+ },
+ {
+  "id": "UCHmXGmj6JA-4iQ1UFMC7LYw",
+  "name": "KB부동산TV",
+  "group": "경제"
+ },
+ {
+  "id": "UC-ppKtl5wD4ZYvC1ecGEypw",
+  "name": "성장읽기",
+  "group": "경제"
+ },
+ {
+  "id": "UCgJ5pT6S2NuTVP-6-AlLZew",
+  "name": "토마토티비",
+  "group": "경제"
+ },
+ {
+  "id": "UCD0k4Kq7SJROxxV-9N5v8IA",
+  "name": "깨비증권 마블TV [KB증권]",
+  "group": "경제"
+ },
+ {
+  "id": "UCkUut7ZZ--Lq770kucc0xsg",
+  "name": "코인응급실ㅣ차트분석 No.01채널",
+  "group": "경제"
+ },
+ {
+  "id": "UCdErKhSSwQcVSC4PEp6soZQ",
+  "name": "경제시그널",
+  "group": "경제"
+ },
+ {
+  "id": "UCZW1d7B2nYqQUiTiOnkirrQ",
+  "name": "채널K by 키움증권",
+  "group": "경제"
+ },
+ {
+  "id": "UCZS9wEZ4itPbBZk_sqccXfw",
+  "name": "미래에셋 스마트머니(Smart Money)",
+  "group": "경제"
+ },
+ {
+  "id": "UC9F-3NSzjN0dfro-2MvDVrQ",
+  "name": "부자아빠주식학교",
+  "group": "경제"
+ },
+ {
+  "id": "UCBOgp8T5A6q4y0wbw11YFaA",
+  "name": "주식방송 10분 정리",
+  "group": "경제"
+ },
+ {
+  "id": "UCqbzdaF8akuar_DR3X5K6PQ",
+  "name": "원스톱",
+  "group": "경제"
+ },
+ {
+  "id": "UCqNLvq_8xZM0hhw-spFnLQg",
+  "name": "국민연금TV",
+  "group": "경제"
+ },
+ {
+  "id": "UCz4CFx4eeELZNReE_Wyit4g",
+  "name": "행크TV",
+  "group": "경제"
+ },
+ {
+  "id": "UCryGe9S1k4SKgWka3Z2MBUw",
+  "name": "세이프K",
+  "group": "뉴스요약"
+ },
+ {
+  "id": "UCliLFbDUdp5P1RQzyHYgtFQ",
+  "name": "서울신문",
+  "group": "뉴스요약"
+ },
+ {
+  "id": "UCWQf4EtNPWJSEiXEGv9y7nw",
+  "name": "대신TV",
+  "group": "뉴스요약"
+ },
+ {
+  "id": "UCrEmoY9U14YQKldTRe048XA",
+  "name": "이혼전문 변호사 권민경",
+  "group": "뉴스요약"
+ },
+ {
+  "id": "UC3YdWcljVUgYVOxJXr9xbtg",
+  "name": "오키노의미스터리l범죄l공포툰",
+  "group": "뉴스요약"
+ },
+ {
+  "id": "UCzBKV9Aea3s6s-v-MTurTgw",
+  "name": "이슈한방컷",
+  "group": "연예"
+ },
+ {
+  "id": "UCwFvLEInz20-Y73M1NFWbyQ",
+  "name": "이분덕질",
+  "group": "연예"
+ },
+ {
+  "id": "UCdJEFiuruutP-w893z_lx_Q",
+  "name": "왜그랭",
+  "group": "연예"
+ },
+ {
+  "id": "UCCECX3mP7uWSo9wNLhu1X1w",
+  "name": "케이팝 메신저K-pop Messenger",
+  "group": "연예"
+ },
+ {
+  "id": "UClNFc4zc-Ydu1MBBQU4eSfQ",
+  "name": "강기자TV",
+  "group": "연예"
+ },
+ {
+  "id": "UC0sAnrC-o77qYXQEhKYUnig",
+  "name": "KPOP반응",
+  "group": "연예"
+ },
+ {
+  "id": "UCaaRXRFVEWia4UR0XCzMzGg",
+  "name": "케이팝루트",
+  "group": "연예"
+ },
+ {
+  "id": "UCObMSL-kfOy9mXnykv5TivA",
+  "name": "케이팝갤러리",
+  "group": "연예"
+ },
+ {
+  "id": "UCv3CTPm72dPQH6yzyLn-pHg",
+  "name": "나루월드",
+  "group": "스포츠"
+ },
+ {
+  "id": "UCv5uXet9sMVfwBiotc0B_wA",
+  "name": "제자르",
+  "group": "스포츠"
+ },
+ {
+  "id": "UCArK9MK34LsQzPJrl5TZmYA",
+  "name": "스탐",
+  "group": "스포츠"
+ },
+ {
+  "id": "UCnXNukjRxXGD8aeZGRV-lYg",
+  "name": "스포타임",
+  "group": "스포츠"
+ },
+ {
+  "id": "UCQePzo3_oRB-6RAzBioc6pg",
+  "name": "인벤",
+  "group": "게임"
+ },
+ {
+  "id": "UCbXmGE4AcS1hdatmJCsYdVQ",
+  "name": "김타라",
+  "group": "게임"
+ },
+ {
+  "id": "UCd-IK0i2NpWWn8y9Y7yJJIA",
+  "name": "로블록스 선생님",
+  "group": "게임"
+ },
+ {
+  "id": "UCos3GN2gX0wLcfuhOAiMotQ",
+  "name": "라모스TV RAMOSE",
+  "group": "게임"
+ },
+ {
+  "id": "UCfu9UMOYgfjM3xmFRUTjsZA",
+  "name": "휴대폰 판매왕 폰킴 Phone Kim",
+  "group": "IT·자동차"
+ },
+ {
+  "id": "UCYlHKws0GeBWg9JSSKDFZcw",
+  "name": "고니TV",
+  "group": "IT·자동차"
+ },
+ {
+  "id": "UCWELVAfgzwhHVkQGdlcuIwg",
+  "name": "티노",
+  "group": "IT·자동차"
+ },
+ {
+  "id": "UCqc68qp3xWCwMfyMtgPzZjQ",
+  "name": "인싸이트IT",
+  "group": "IT·자동차"
+ },
+ {
+  "id": "UCM9BpIEKSAFlWwsGNJ2nDFQ",
+  "name": "쎄게형TV",
+  "group": "IT·자동차"
+ },
+ {
+  "id": "UCH5U89kvHrVxxS80xpoOydw",
+  "name": "한문철 TV",
+  "group": "IT·자동차"
+ },
+ {
+  "id": "UCNAFTZgbQfPYJvUS2oxhVOg",
+  "name": "용싸부",
+  "group": "IT·자동차"
+ },
+ {
+  "id": "UCYUS4xTy3772slnDgDGMYsw",
+  "name": "하비루비 일본여행의 모든 것",
+  "group": "여행"
+ },
+ {
+  "id": "UCBXQEsRcvMuBsmyBBMemdhg",
+  "name": "카모아 CARMORE",
+  "group": "여행"
+ },
+ {
+  "id": "UCeSwwoKsA7l3DXlhly0U67g",
+  "name": "3분여행",
+  "group": "여행"
+ },
+ {
+  "id": "UCnwpEYyoYcowC3D0buWvd7Q",
+  "name": "곰곰곰",
+  "group": "음식"
+ },
+ {
+  "id": "UCowoRDTN4wFra6RGfZcVbDg",
+  "name": "고독한 태식가 (Solitary Taesik)",
+  "group": "음식"
+ },
+ {
+  "id": "UCWNgDGJiOBASPPnJ2Ax9TJQ",
+  "name": "저받손",
+  "group": "음식"
+ },
+ {
+  "id": "UC0htUSwcxfSGNfK_5Q28JkA",
+  "name": "1분요리 뚝딱이형",
+  "group": "음식"
+ },
+ {
+  "id": "UCC9pQY_uaBSa0WOpMNJHbEQ",
+  "name": "자취요리신 simple cooking",
+  "group": "음식"
+ },
+ {
+  "id": "UClWWrurSeL7sYjMehPW_2Ng",
+  "name": "취업사이다",
+  "group": "취업·공부"
+ },
+ {
+  "id": "UCtfGLmp6xMwvPoYpI-A5Kdg",
+  "name": "스터디언",
+  "group": "취업·공부"
+ },
+ {
+  "id": "UCGz1xdVzyauNljQDZxUOGUg",
+  "name": "면접은 호랭몬",
+  "group": "취업·공부"
+ },
+ {
+  "id": "UCVrEU6vtQ4hU3ANgehCirzw",
+  "name": "3분동안 최원준",
+  "group": "취업·공부"
+ },
+ {
+  "id": "UC5T4b53jVkm07JbYoyYiu7A",
+  "name": "흑백리뷰",
+  "group": "음식"
  }
 ]
