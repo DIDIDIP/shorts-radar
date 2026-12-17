@@ -58,7 +58,7 @@
   .msg{color:var(--accent);font-size:13px;margin-left:6px}
   .loading{color:var(--sub);padding:60px;text-align:center}
   .hidden{display:none}
-  .rank{display:flex;flex-direction:column;gap:12px;max-width:1000px}
+  .rank{display:flex;flex-direction:column;gap:12px;max-width:1240px}
   .ritem{display:flex;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
   .ritem .no{font-size:30px;font-weight:800;width:44px;text-align:center;color:var(--accent)}
   .ritem:nth-child(n+4) .no{color:var(--sub)}
@@ -68,8 +68,12 @@
   .why{display:flex;gap:6px;flex-wrap:wrap}
   .why span{font-size:12px;padding:3px 8px;border-radius:6px;background:#232834;color:var(--text)}
   .why span.hot{background:var(--hot);color:#fff;font-weight:700}
-  .ritem .copy{width:150px;flex:none}
-  @media (max-width:700px){.ritem{flex-wrap:wrap}.ritem .copy{width:100%}}
+  .reason{flex:0 0 400px;display:flex;flex-direction:column;gap:8px;border-left:1px solid var(--line);padding-left:16px}
+  .reason b.h{font-size:12px;color:var(--accent);letter-spacing:.3px}
+  .reason ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.45;color:#cfd3de}
+  .reason ul b{color:var(--text)}
+  .reason .copy{align-self:flex-start;padding:5px 12px}
+  @media (max-width:1000px){.ritem{flex-wrap:wrap}.reason{flex:1 1 100%;border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:10px}}
   /* 채널 몰아보기 */
   #drawer{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:flex;justify-content:flex-end}
   #drawer.hidden{display:none}
@@ -301,7 +305,37 @@ function pickToday(){
     if (list.length >= 10 || win === 168) return list;
   }
 }
+function titleWords(t){
+  return new Set(t.replace(/#\S+/g," ").replace(/[^\w가-힣]+/g," ").split(/\s+/)
+    .map(w=>w.replace(/(은|는|이|가|을|를|에|의|도|로|으로|에서|까지|부터|만|과|와|이랑|랑)$/,""))
+    .filter(w=>w.length>=2 && !STOP.has(w.toLowerCase()) && !/^\d+$/.test(w)));
+}
+// 최근 3일 제목 단어 → 그 단어를 쓴 채널들
+function topicMap(){
+  const m = {};
+  for (const v of DATA.videos) if (v.hours <= 72) for (const w of titleWords(v.title)) (m[w] = m[w] || new Set()).add(v.cid);
+  return m;
+}
+function reasons(v, topics){
+  const out = [], med = v.ratio ? v.views / v.ratio : 0;
+  out.push(`평소 <b>${fmt(Math.round(med))}회</b> 나오는 채널인데 <b>${fmt(v.views)}회</b> — 평소의 <b>${v.ratio.toFixed(1)}배</b>로 터짐`);
+  const mine = DATA.videos.filter(x => x.cid === v.cid).sort((a,b)=>b.views-a.views);
+  const rk = mine.findIndex(x => x.vid === v.vid) + 1;
+  if (rk && rk <= 3) out.push(`이 채널 최근 쇼츠 ${mine.length}개 중 조회수 <b>${rk}위</b>`);
+  if (v.hours < 48) out.push(`올라온 지 <b>${ago(v.hours)}</b>인데 시간당 <b>${fmt(v.vph)}회</b>씩 오르는 중`);
+  if (v.recent_vph > 0) out.push(`최근 한 시간에도 <b>${fmt(v.recent_vph)}회</b> 늘어남 → 아직 상승세`);
+  const lr = v.views ? v.likes / v.views * 100 : 0;
+  if (lr >= 2.5) out.push(`좋아요 비율 <b>${lr.toFixed(1)}%</b> — 반응이 좋은 편`);
+  let best = null;
+  for (const w of titleWords(v.title)){
+    const n = topics[w] ? [...topics[w]].filter(c => c !== v.cid).length : 0;
+    if (n >= 2 && (!best || n > best[1])) best = [w, n];
+  }
+  if (best) out.push(`'<b>${esc(best[0])}</b>' 주제를 다른 채널 <b>${best[1]}곳</b>도 최근 다룸 → 요즘 뜨는 소재`);
+  return out;
+}
 function renderToday(){
+  const topics = topicMap();
   $("#rank").innerHTML = pickToday().map((v,i) => `<div class="ritem">
     <div class="no">${i+1}</div>
     <a class="thumb" href="https://www.youtube.com/shorts/${v.vid}" target="_blank" rel="noopener" style="background-image:url(https://i.ytimg.com/vi/${v.vid}/hqdefault.jpg)"></a>
@@ -310,7 +344,8 @@ function renderToday(){
       <div class="ch" data-open="${v.cid}" title="채널 쇼츠 몰아보기">📺 ${esc(v.channel)} · ${esc(v.group)} · ${ago(v.hours)}</div>
       <div class="why"><span class="hot">🔥 평소 ${v.ratio.toFixed(1)}배</span><span>⚡ 시간당 ${fmt(v.vph)}</span><span>👀 ${fmt(v.views)}</span><span>👍 ${fmt(v.likes)}</span></div>
     </div>
-    <button class="copy" data-copy="${esc(v.title)}\nhttps://www.youtube.com/shorts/${v.vid}">📋 제목+주소 복사</button>
+    <div class="reason"><b class="h">💡 추천 이유</b><ul>${reasons(v, topics).map(r=>`<li>${r}</li>`).join("")}</ul>
+      <button class="copy" data-copy="${esc(v.title)}\nhttps://www.youtube.com/shorts/${v.vid}">📋 제목+주소 복사</button></div>
   </div>`).join("") || '<div class="loading">추천할 쇼츠가 아직 없어요.</div>';
 }
 
