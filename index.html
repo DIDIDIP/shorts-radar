@@ -324,7 +324,7 @@ document.addEventListener("click", async e => {
     await fetch("/api/channels/"+t.dataset.del, {method:"DELETE"}); load(false);
   }
 });
-$("#addbtn").onclick = async () => {
+if ($("#addbtn")) $("#addbtn").onclick = async () => {
   const input = $("#newch").value.trim(); if (!input) return;
   $("#addmsg").textContent = "찾는 중…";
   const r = await fetch("/api/channels", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({input, group: $("#newgrp").value})});
